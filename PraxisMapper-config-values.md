@@ -1,5 +1,5 @@
 Kestrel: Data configuration applied only when PraxisMapper.exe is run directly as a Kestrel web server, instead of from behind IIS or another web server.
-defaults are to listen for HTTP on port 5000 and HTTPS on port 5001 on all network adapters, and requires you to provide and define the SSL cert for the HTTPS listener. Removing the entire Kestrel field will use similar settings, but will grab a development certificate if possible for HTTPS.
+defaults are to listen for HTTP on port 5000 and HTTPS on port 5001 on all network adapters, and requires you to provide and define the SSL cert for the HTTPS listener. Removing the entire Kestrel field will use similar settings, but will grab a development certificate if possible for HTTPS. For additional documentation on Kestrel config, see [The official MS docs](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/options?view=aspnetcore-6.0)
 
 
 dbMode: Which database to use. Allowed values are "MariaDB", "SQLServer", and "PostgreSQL".  Defaults to "MariaDB". PostgreSQL is, at this time, likely to work if you manually configure the database but creating the DB automatically will not succeed or perform very well if it does.
