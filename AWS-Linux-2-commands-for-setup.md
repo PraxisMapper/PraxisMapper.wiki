@@ -1,4 +1,4 @@
-sudo yum install gcc-c++ git
+`sudo yum install gcc-c++ git
 
 wget https://download.visualstudio.microsoft.com/download/pr/93dd8d1e-f2af-45b1-8e86-9b8c3d58f4d2/b3fc3ef9da1db691043387fcb56f4d6f/dotnet-sdk-6.0.102-linux-arm64.tar.gz
 mkdir dotnet
@@ -51,3 +51,4 @@ export PATH DOTNET_ROOT=$HOME/dotnet
 export DOTNET_ROOT
 LD_LIBRARY_PATH=$HOME/libicu/lib
 export LD_LIBRARY_PATH
+`
