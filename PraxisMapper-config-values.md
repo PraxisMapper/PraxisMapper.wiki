@@ -36,4 +36,5 @@ DisableBoundsCheck: If true, allows all calls for Area/Place data to be processe
 
 
 AllowedHosts: Not currently implemented
+
 generateAreas: Not currently implemented.
