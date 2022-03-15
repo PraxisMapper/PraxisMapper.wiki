@@ -88,7 +88,7 @@
 
 
 
-`//add these to .bash_profile`
+# add these to .bash_profile
 
 `PATH=$PATH:$HOME/dotnet`
 
