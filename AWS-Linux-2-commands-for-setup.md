@@ -4,7 +4,7 @@
 
 `wget https://download.visualstudio.microsoft.com/download/pr/93dd8d1e-f2af-45b1-8e86-9b8c3d58f4d2/b3fc3ef9da1db691043387fcb56f4d6f/dotnet-sdk-6.0.102-linux-arm64.tar.gz`
 
-`mkdir dotnet`
+`mkdir /dotnet`
 
 `tar -xf dotnet-sdk-6.0.102-linux-arm64.tar.gz -C dotnet`
 
@@ -18,9 +18,9 @@
 
 `cd icu/source`
 
-`mkdir ~/libicu`
+`mkdir /libicu`
 
-`./configure --prefix=/home/ec2-user/libicu`
+`./configure --prefix=/libicu`
 
 `make`
 
@@ -71,7 +71,7 @@
 
 `sudo cp /etc/letsencrypt/live/UrlHere.org/cert.pem kestrelcert/cert.pem`
 
-`sudo cp /etc/letsencrypt/live/UrhLhere.org/privkey.pem kestrelcert/privkey.pem`
+`sudo cp /etc/letsencrypt/live/UrlHere.org/privkey.pem kestrelcert/privkey.pem`
 
 `sudo openssl pkcs12 -inkey privkey.pem -in cert.pem -export -out urlcert.pfx`
 
@@ -85,17 +85,19 @@
 
 `dotnet build -c Release`
 
+`mkdir /PraxisMapper
 
+`cp PraxisMapper/PraxisMapper/bin/Release/net6.0/* /PraxisMapper
 
 
 # add these to .bash_profile
 
-`PATH=$PATH:$HOME/dotnet`
+`PATH=$PATH:/dotnet`
 
-`export PATH DOTNET_ROOT=$HOME/dotnet`
+`export PATH DOTNET_ROOT=/dotnet`
 
 `export DOTNET_ROOT`
 
-`LD_LIBRARY_PATH=$HOME/libicu/lib`
+`LD_LIBRARY_PATH=/libicu/lib`
 
 `export LD_LIBRARY_PATH`
