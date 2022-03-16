@@ -90,7 +90,7 @@
 `cp PraxisMapper/PraxisMapper/bin/Release/net6.0/* /PraxisMapper
 
 
-# add these to .bash_profile
+# add these to .bash_profile or /etc/profile
 
 `PATH=$PATH:/dotnet`
 
