@@ -101,3 +101,15 @@
 `LD_LIBRARY_PATH=/libicu/lib`
 
 `export LD_LIBRARY_PATH`
+
+# Start or stop the server, check on status
+
+`sudo cp praxismapper.service /etc/systemd/system/ `
+
+`sudo systemctl daemon-reload`
+
+`sudo systemctl enable praxismapper.service`
+
+`sudo systemctl disable praxismapper.service`
+
+`sudo systemctl status praxismapper.service`
