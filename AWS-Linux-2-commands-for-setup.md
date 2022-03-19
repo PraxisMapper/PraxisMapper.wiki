@@ -110,6 +110,10 @@
 
 `sudo systemctl enable praxismapper.service`
 
+`sudo systemctl start praxismapper.service`
+
+`sudo systemctl stop praxismapper.service`
+
 `sudo systemctl disable praxismapper.service`
 
 `sudo systemctl status praxismapper.service`
