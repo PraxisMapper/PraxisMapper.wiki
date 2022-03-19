@@ -117,3 +117,5 @@
 `sudo systemctl disable praxismapper.service`
 
 `sudo systemctl status praxismapper.service`
+
+`journalctl -e -u praxismapper.service`
