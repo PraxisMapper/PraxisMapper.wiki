@@ -14,7 +14,9 @@ saveMapTiles: If true, saves all drawn map tiles to the database. Defaults to tr
 
 adminPwd: An additional password required for some Admin controller endpoints. Should be changed per instance. Please don't use the default.
 
-enableAuthCheck: If true, confirm that a Header or Query String value named PraxisAuthKey matches the serverAuthKey value below. Defaults to true.
+enableAuthCheck: If true, requires users hit /Server/Login to get an authentication token, which requires being passed in as a header alongside their account name on each call. Defaults to false.
+
+enableHeaderCheck:  If true, confirm that a Header or Query String value named PraxisAuthKey matches the serverAuthKey value below. Defaults to true.
 
 serverAuthKey: A value the server checks for on client requests. Should be unique per server. Confirms that only authorized clients are attempting to hit your endpoints.
 
