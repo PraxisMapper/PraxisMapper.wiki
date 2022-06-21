@@ -139,11 +139,16 @@ PUT:
 
 Area/{plusCode}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to the given PlusCode, with the supplied password to read it later. If expiresIn is set, data will not be relayed to clients after that many seconds have passed.
 
-Password/{devicedId}/{password} - Set the password for a deviceId using a stronger algorithm than the other SecureData functions. Writes to the 'password' key for the given deviceId. Intended to be used as a login method if you want to use accounts instead of hardwareIds to validate a player.
+Area/Increment/{plusCode}/{key}/{password}/{changeAmount} - For a PlusCode's key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
+
+Player/Increment/{deviceId}/{key}/{password}/{changeAmount} - For a players key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
+
+Place/Increment/{elementId}/{key}/{password}/{changeAmount} - For a Place's key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
 
 Place/{elementId}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to the given element, with the supplied password to read it later. If expiresIn is set, data will not be relayed to clients after that many seconds have passed.
 
 Player/{deviceId}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to the given playerID, with the supplied password to read it later. If expiresIn is set, data will not be relayed to clients after that many seconds have passed. This endpoint is not sufficiently secure for establishing or storing an account password, use "EncryptUserPassword" for that instead.
+
 
 
 
