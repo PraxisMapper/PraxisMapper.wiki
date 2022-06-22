@@ -2,32 +2,28 @@ Controllers
 
 Admin:
 
-The Admin controller will be the endpoint in a future release for the commands an admin can issue.
-
-test - Returns info if the server and DB are up. Error message if the DB is not up correctly.
-
+The Admin controller will be the endpoint in a future release for the commands an admin can issue. Expected to be locked to localhost or commands with a special, separate password set in a config.
 
 AdminView:
 
 The AdminView controller handles providing the webpages to the admin to view and manage the server. 
 
-ExpireMapTiles/ - Updates all gameplay and slippy map tiles to expire immediately, forcing them to be redrawn the next time they are requested. Will be moved to Admin controller in a future release.
+Index/ - See the AdminView main page and the options available.
 
+GetMapTileInfo/{zoom}/{x}/{y} - Draw a specific map tile, using SlippyMap values, report on time to draw it, and how many database entries were needed to draw it.
 
-GetMapTileInfo/{zoom}/{x}/{y} - Draws the slippy maptile requested fresh, and the number of Places loaded from the database.
+GetPlaceInfo/{sourceElementId}/{sourceElementType} - Draw a specific place, using its OpenStreetMap element ID and type (1 = point, 2 = way, 3 = relation), and report on stats related to it. Drawn at game tile scale, up to a max of 2000x2000 pixels, and counts elements in the drawing area.
 
-GetPlaceInfo/{sourceElementId}/{sourceElementType} - SourceElementId is the OSM id for the element in question, and sourceElementType is the OSM type (1 = point, 2 = way, 3 = relation). Draws the element requested and any places within its envelope, and provides some information on the Place and its 
-surroundings.
-
-GetPlaceInfo/{privacyId} - privacyId is the client-facing ID for an OSM element in the database. Draws the element requested and any places within its envelope, and provides some information on the Place and its surroundings.
+GetPlaceInfo/{privacyId} - As above, but uses the GUID assigned to it by the PraxisMapper instance in use.
 
 
 Data:
 
 The Data controller handles the majority of the gameplay related requests. Primarily used for attaching key-value pairs to a place, area, or player. 
-These are REST endpoints, so you can load data with a GET request and save data to the server with PUT when applicable.
+These are REST endpoints, so you can load data with a GET request and save data to the server with PUT when applicable. 
 PraxisMapper strongly suggests not attaching a player and a location together on the server, and will attempt to enforce this philosophy through code. 
 Interactions are acceptable, but you should avoid having enough data on the server to track a specific individual's movement. Do not connect a player and a location on the server.
+All /Increment endpoints work with doubles for numeric values.
 
 ACCEPTABLE EXAMPLES: Set a Place's color to a player's team. Increment a 'total visits' counter for a place, Adding to a player's score for visiting a certain type of place. Removing a defeated monster from the map.
 
@@ -59,15 +55,13 @@ Place/All/{elementId} - Loads all key/value pairs attached to a given Place. Res
 
 Player/{deviceId}/{key} - Loads the value for a given key attached to a player.
 
-Score/{elementId} - Calculates a default score for a Place, which is the # of Cell10s it is long (for a line) or covers in surface area. (for a closed 
-shape).
+Score/{elementId} - Calculates a default score for a Place, which is the # of Cell10s it is long (for a line) or covers in surface area. (for a closed shape).
 
-ServerBounds/ - Loads the boundaries of the gameplay area for a server as pipe separated doubles in a string, format "south|west|north|east". The server 
-will reject requests from outside this area. The value is set during database creation, and is a rectangle covering all OSM Elements in the database.
+ServerBounds/ - Loads the boundaries of the gameplay area for a server as pipe separated doubles in a string, format "south|west|north|east". The server will reject requests from outside this area. The value is set during database creation, and is a rectangle covering all OSM Elements in the database.
 
 Terrain/{plusCode} - For each Cell10 in the given PlusCode, gets the info on the smallest intersecting Place. 1 line per Cell10, format "Cell10|PlaceName|gameElementName|privacyID". 
 
-Terrain/All/{plusCode} - For each Cell10 in the given PlusCode, gets the info on all intersecting Place. 1 line per Element per Cell10, format "Cell10|PlaceName|gameElementName|privacyID". 
+Terrain/All/{plusCode} - For each Cell10 in the given PlusCode, gets the info on all intersecting Places. 1 line per Element per Cell10, format "Cell10|PlaceName|gameElementName|privacyID". 
 
 
 PUT:
@@ -90,9 +84,9 @@ Player/Increment/{deviceId}/{key}/{changeAmount} - For a players key/value pair,
 
 
 MapTile:
-The MapTile controller deals with all image-related requests. The server will by default save maptiles until their underlying data changes, and most acts of changing that data should expire the maptiles automatically.
+The MapTile controller deals with all image-related requests. The server will by default save maptiles until their underlying data changes, and most acts of changing that data should expire the maptiles automatically. The MapTile endpoints handles drawing tiles for 'SlippyMap' viewers like Leaflet, but does not include such a viewer. The PraxisSlippyPlugin has a viewer that can read the endpoint automatically if you want one on your server.
 
-CheckTileExpiration/{PlusCode}/{styleSet} - Returns the short date format for when a requested gameplay Map Tile expires.
+
 Area/{code}/{styleSet} - Draws a PlusCode map tile, for the code requested in the styleset requested. These are the tile expected to be used by games as the main background.
 
 Area/{code} - Draws a PlusCode map tile, for the code requested in the default styleset. These are the tile expected to be used by games as the main background.
@@ -101,38 +95,35 @@ AreaData/{code}/{styleSet}/{dataKey} - Draws a PlusCode map tile, for the code r
 
 AreaPlaceData/{code}/{styleSet}/{dataKey} - Draws a PlusCode map tile, for the Places contained inside based on key-value pairs with the given dataKey, in the requested styleset. These are the tile expected to be used by games as overlays to indicate game state when Place data is relevant.
 
-Generation/{zoom}/{x}/{y}/{styleSet} - Reports how many times the requested SlippyMap tile has been re-rendered. The client should call this and check its last seen value to know when it needs to request a new version of a maptile. Will be -1 if this tile has not yet been rendered.
-
-Generation/{plusCode}/{styleSet} - Reports how many times the requested game map tile has been re-rendered. The client should call this and check its last seen value to know when it needs to request a new version of a maptile. Will be -1 if this tile has not yet been rendered.
+CheckTileExpiration/{PlusCode}/{styleSet} - Returns the short date format for when a requested gameplay Map Tile expires.
 
 Expire/{elementId}/{styleSet} - Expires all map tiles drawn in the given style set that contain the given Place. Must be called by the client as necessary when interacting with an element, as the server does not know which key-value pairs are used to draw map tiles.
 
-Slippy/{styleSet}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, according to the styleSet drawing rules. The .png ending is required per SlippyMap convention.
+Generation/{zoom}/{x}/{y}/{styleSet} - Reports how many times the requested SlippyMap tile has been re-rendered. The client should call this and check its last seen value to know when it needs to request a new version of a maptile. Will be -1 if this tile has not yet been rendered or is being updated.
+
+Generation/{plusCode}/{styleSet} - Reports how many times the requested game map tile has been re-rendered. The client should call this and check its last seen value to know when it needs to request a new version of a maptile. Will be -1 if this tile has not yet been rendered or is being updated.
+
+Slippy/{styleSet}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, according to the styleSet drawing rules. The .png ending is required per SlippyMap convention. This is the endpoint to use if you want to draw map tiles for an interface like Google Maps or Leaflet.
 
 SlippyPlaceData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, for data stored in elements key-value pairs requested by dataKey, according to the styleSet drawing rules. The .png ending is required per SlippyMap convention.
 
 SlippyAreaData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, for data stored in the PlusCodes key-value pair requested by dataKey, according to the styleSet drawing rules. This will be a grid of squares, since this draws PlusCodes. The .png ending is required per SlippyMap convention.
 
 
-
 SecureData:
 
-This controller works similar to the Data controller, but values passed in here are encryped with a password (provided to the function from the client)
+This controller works similar to the Data controller, but values stored here are encryped with a password (provided to the function from the client). All /Increment endpoints work with doubles for numeric values.
 If you must attach a player to a location somehow, use the SecureData endpoints to do that. It's still better that you avoid storing that data for security and privacy reasons, but this will slow down an attacker in the event of a database breach.
 {expiresIn} is optional on the endpoints with it, is a number of seconds for data to remain valid. If null or absent, data is permanent until replaced.
-
 
 
 GET:
 
 Area/{plusCode}/{key}/{password} - Load a key from the PlusCode given if the password is correct.
 
-Password/{devicedId}/{password} - Check to see if a password is correct for a given deviceId.
-
 Place/{elementId}/{key}/{password} - Load a key from the element given if the password is correct.
 
 Player/{deviceId}/{key}/{password} - Load a key from the playerId given if the password is correct. Note that this is not sufficiently secure for an account password.
-
 
 
 PUT:
@@ -141,19 +132,25 @@ Area/{plusCode}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to 
 
 Area/Increment/{plusCode}/{key}/{password}/{changeAmount} - For a PlusCode's key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
 
-Player/Increment/{deviceId}/{key}/{password}/{changeAmount} - For a players key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
+Place/{elementId}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to the given element, with the supplied password to read it later. If expiresIn is set, data will not be relayed to clients after that many seconds have passed.
 
 Place/Increment/{elementId}/{key}/{password}/{changeAmount} - For a Place's key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
 
-Place/{elementId}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to the given element, with the supplied password to read it later. If expiresIn is set, data will not be relayed to clients after that many seconds have passed.
+Player/{deviceId}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to the given playerID, with the supplied password to read it later. If expiresIn is set, data will not be relayed to clients after that many seconds have passed.
 
-Player/{deviceId}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to the given playerID, with the supplied password to read it later. If expiresIn is set, data will not be relayed to clients after that many seconds have passed. This endpoint is not sufficiently secure for establishing or storing an account password, use "EncryptUserPassword" for that instead.
+Player/Increment/{deviceId}/{key}/{password}/{changeAmount} - For a players key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
 
+Server:
+The Server controller handles calls that are central to its operation with a client.
 
+ChangePassword/{accountId}/{passwordOld}/{passwordNew} - Updates the password hash in AuthenticationData for the account given to reflect the new password. 
 
+CreateAccount/{accountId}/{password} - Adds an entry to the AuthenticationData table with the given values. Default settings will apply good security to this password, but can be increased if desired. Required for players to be able to login if "enableAuthCheck" is true in appsettings.json
 
-Slippy:
+Login/{accountId}/{password} - Confirms that an account with the supplied password exists, or rejects the credentials. Returns an authentication token good for 30 minutes. Required for a client to send the accountId and this auth token if "enableAuthCheck" is true in appsettings.json
 
-Slippy controller handles the webpages with a Slippymap viewer (Leaflet.js). These can be useful for visualizing data on the server. Admin access only.
+Message/ - returns the MessageOfTheDay value stored in the ServerSettings table's first row.
 
-Index/ - Opens up a Slippymap viewer, initially set on the center of the server's bounds. Can toggle between various tile overlays. 
+ServerBounds/ - returns a string indicating the server's bounds, in "South|West|North|East" format. 
+
+Test/ - returns "OK" if the server is operational. A maintenance message applied in appsettings.json would take precedence if set.
