@@ -1,10 +1,10 @@
 Controllers
 
-Admin:
+# Admin:
 
 The Admin controller will be the endpoint in a future release for the commands an admin can issue. Expected to be locked to localhost or commands with a special, separate password set in a config.
 
-AdminView:
+# AdminView:
 
 The AdminView controller handles providing the webpages to the admin to view and manage the server. 
 
@@ -17,7 +17,7 @@ GetPlaceInfo/{sourceElementId}/{sourceElementType} - Draw a specific place, usin
 GetPlaceInfo/{privacyId} - As above, but uses the GUID assigned to it by the PraxisMapper instance in use.
 
 
-Data:
+# Data:
 
 The Data controller handles the majority of the gameplay related requests. Primarily used for attaching key-value pairs to a place, area, or player. 
 These are REST endpoints, so you can load data with a GET request and save data to the server with PUT when applicable. 
@@ -37,7 +37,7 @@ elementId will always be a Guid for the items privacyId in the DB.
 {expiresIn} is optional on the PUT endpoints, its a number of seconds for data to remain valid. If absent, data is permanent until replaced.
 
 
-GET:
+## GET:
 
 Area/{plusCode}/{key} - Loads the value for a given key attached to a PlusCode. 
 
@@ -63,8 +63,7 @@ Terrain/{plusCode} - For each Cell10 in the given PlusCode, gets the info on the
 
 Terrain/All/{plusCode} - For each Cell10 in the given PlusCode, gets the info on all intersecting Places. 1 line per Element per Cell10, format "Cell10|PlaceName|gameElementName|privacyID". 
 
-
-PUT:
+## PUT:
 
 Area/{plusCode}/{key}/{value}/{expiresIn} -  Saves a key/value pair to the server attached to a PlusCode. Cannot be a player's deviceId.
 
@@ -83,7 +82,7 @@ Player/{deviceId}/{key}/{value}/{expiresIn} - Saves a key/value pair to the serv
 Player/Increment/{deviceId}/{key}/{changeAmount} - For a players key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
 
 
-MapTile:
+# MapTile:
 The MapTile controller deals with all image-related requests. The server will by default save maptiles until their underlying data changes, and most acts of changing that data should expire the maptiles automatically. The MapTile endpoints handles drawing tiles for 'SlippyMap' viewers like Leaflet, but does not include such a viewer. The PraxisSlippyPlugin has a viewer that can read the endpoint automatically if you want one on your server.
 
 
@@ -110,14 +109,14 @@ SlippyPlaceData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap 
 SlippyAreaData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, for data stored in the PlusCodes key-value pair requested by dataKey, according to the styleSet drawing rules. This will be a grid of squares, since this draws PlusCodes. The .png ending is required per SlippyMap convention.
 
 
-SecureData:
+# SecureData:
 
 This controller works similar to the Data controller, but values stored here are encryped with a password (provided to the function from the client). All /Increment endpoints work with doubles for numeric values.
 If you must attach a player to a location somehow, use the SecureData endpoints to do that. It's still better that you avoid storing that data for security and privacy reasons, but this will slow down an attacker in the event of a database breach.
 {expiresIn} is optional on the endpoints with it, is a number of seconds for data to remain valid. If null or absent, data is permanent until replaced.
 
 
-GET:
+## GET:
 
 Area/{plusCode}/{key}/{password} - Load a key from the PlusCode given if the password is correct.
 
@@ -125,8 +124,7 @@ Place/{elementId}/{key}/{password} - Load a key from the element given if the pa
 
 Player/{deviceId}/{key}/{password} - Load a key from the playerId given if the password is correct. Note that this is not sufficiently secure for an account password.
 
-
-PUT:
+## PUT:
 
 Area/{plusCode}/{key}/{value}/{password}/{expiresIn} - Save a key value pair to the given PlusCode, with the supplied password to read it later. If expiresIn is set, data will not be relayed to clients after that many seconds have passed.
 
@@ -140,8 +138,11 @@ Player/{deviceId}/{key}/{value}/{password}/{expiresIn} - Save a key value pair t
 
 Player/Increment/{deviceId}/{key}/{password}/{changeAmount} - For a players key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
 
-Server:
+# Server:
+
 The Server controller handles calls that are central to its operation with a client.
+
+
 
 ChangePassword/{accountId}/{passwordOld}/{passwordNew} - Updates the password hash in AuthenticationData for the account given to reflect the new password. 
 
