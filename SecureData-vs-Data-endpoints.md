@@ -16,3 +16,7 @@ For any project that would involve a commercial scope, it's pretty hard to see w
 * * Example: A LARP event uses the server to translate real-world locations into in-game locations names for a 4-hour long game.
 * The server handles all interactions through a custom plugin, and uses Data on non-private/non-location data for performance reasons.
 * * Example: Records on a location such as total visits, total interactions, other gameplay values, are kept in Data to skip encrypting/decrypting on frequently access data. (NOTE: tracking total unique visitors would require tracking players, and if necessary to track at all must not be stored unencrypted even with outside access to the Data endpoint disabled)
+* The Server is a read-only data store for the client. If data is never written, there's no need for secure data.
+* * Example: A scavenger hunt game that only tracks progress on the client.
+* * Example: A historical tour app that provides information at the site you're standing near.
+* * Example: PraxisMapper is used to supply map tiles to a client instead of Google Maps or MapBox, and isn't used for data storage at all.
