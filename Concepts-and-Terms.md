@@ -9,6 +9,7 @@ Points are singular coordinate pairs that may be a reference to a Place or an Ar
 Score is a player's total credits on something. The counter in a video game that goes up when the player does things.
 
 Additional Details:
+
 PlusCodes: 
 PraxisMapper and it's documentation ignore the requirement to use 0s for padding on Cells under 10 characters, and due to URLs using the + to indicate special behavior, assumes any string containing an even number of valid characters is a PlusCode and assumes padding where characters are missing. PraxisMapper does not use the human-focused short form of codes that ignore the first 4 characters and reference a location by name, such as "VGV3+RP, Rome"
 
