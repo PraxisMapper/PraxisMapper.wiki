@@ -15,7 +15,7 @@ PraxisMapper and it's documentation ignore the requirement to use 0s for padding
 
 Places: 
 Places keep their OpenStreetMap ID and element type in PraxisMapper, but expose them to clients via a randomized GUID assigned to each when processing the PBF file to PraxisMapper's internal format. 
-EX: Central Park, NYC is OSM Way #427818536. Each PraxisMapper installation 
+EX: Central Park, NYC is OSM Way #427818536. Each PraxisMapper installation will be able to update this element based on that ID, but will refer to it by a random GUID (EX: 6cb3265f-63ec-4a21-b062-043c2e135e64) that varies per server in order to block simple attacks and protect user privacy. 
 
 Areas:
 EX: Italy is contained entirely within the Cell2 8F, covering the Area on the globe between 30,0 and 50,20. Calling MapTiles/Area/8F will draw the entire country and surrounding areas. The PlusCode spec would call this 8F00000000+00
