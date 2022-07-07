@@ -15,11 +15,11 @@ string.ToLong() - inline form of Int64.Parse(string)
 
 string.ToDate() - Shorter form of DateTime.TryParse(string)
 
-ReadOnlySpan<char>.SplitNext(separator) - An optimized function to replace String.Split(char) where possible.
+`ReadOnlySpan<char>.SplitNext(separator)` - An optimized function to replace String.Split(char) where possible.
 
-List<T>.PickOneRandom() - Picks a single random entry from the list. Higher performance vs the IEnumerable version.
+`List<T>.PickOneRandom()` - Picks a single random entry from the list. Higher performance vs the IEnumerable version.
 
-IEnumerable<T>.PickOneRandom() - Picks a single random entry from the list. Fallback when not using a List.
+`IEnumerable<T>.PickOneRandom()` - Picks a single random entry from the list. Fallback when not using a List.
 
 
 ## Geometry
@@ -31,9 +31,9 @@ string.ToGeoArea() - Converts a PlusCode string directly to a GeoArea.
 
 
 ## Saving/Loading Data
-byte[].FromJsonBytesTo<T>() -Takes a JSON string saved with .ToByteArrayUTF8(), returns it to a string, and then deserializes it to class T. Useful right after one of the GenericData.Get___Data functions().
+`byte[].FromJsonBytesTo<T>()` -Takes a JSON string saved with .ToByteArrayUTF8(), returns it to a string, and then deserializes it to class T. Useful right after one of the GenericData.Get___Data functions().
 
-string.FromJsonTo<T>() - Inline version of JsonSerializer.Deserialize<T>(string)
+`string.FromJsonTo<T>()` - Inline version of JsonSerializer.Deserialize<T>(string)
 
 object.ToJson() - Inline version of JsonSerializer.Serialize(object)
 
