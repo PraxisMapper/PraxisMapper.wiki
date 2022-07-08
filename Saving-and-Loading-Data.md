@@ -11,8 +11,8 @@ The 3 specific data fields also have GetSecureXData/SetSecureXData and GetSecure
 Serialization is done with System.Text.Json, and requires a specific type. `dynamic` is not supported for these operations.
 
 Simple example:
-`string factionOwner = "Blue Team";'
-`GenericData.SetAreaData("86GW8VC8MF", "faction", factionOwner); `
+`string factionOwner = "Blue Team";`
+`GenericData.SetAreaData("86GW8VC8MF", "faction", factionOwner);`
 `string whoOwnsThis = GenericData.GetAreaData("86GW8VC8MF", "faction"); //"Blue Team"`
 
 Complex Example
