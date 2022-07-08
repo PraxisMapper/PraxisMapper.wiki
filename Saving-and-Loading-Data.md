@@ -12,12 +12,17 @@ Serialization is done with System.Text.Json, and requires a specific type. `dyna
 
 Simple example:
 `string factionOwner = "Blue Team";
+
 GenericData.SetAreaData("86GW8VC8MF", "faction", factionOwner); 
+
 string whoOwnsThis = GenericData.GetAreaData("86GW8VC8MF", "faction"); //"Blue Team"`
 
 Complex Example
 `public class Faction {public string name; public string HtmlColor;}
+
 var owner = new Faction() {name = "Blue Team, HtmlColor = "#0000FF"};
+
 GenericData.SetAreaDataJson("86GW8VC8MF", "faction", owner); 
+
 var whoOwnsThis = GenericData.GetAreaData<Faction>("86GW8VC8MF", "faction"); //same record we saved in.`
 
