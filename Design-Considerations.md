@@ -1,0 +1,7 @@
+If you're working on your own game or plugin, you will want to make sure you remember a few details
+
+* Environmental logic (PvE stuff) should generally stay self-contained in an area. If this matches up to map tiles, and it probably will given how PraxisMapper is set up, this is usually a Cell8.
+* When possible, environmental logic should be generated on demand rather than pre-defined ahead of time. Don't create data entries for an entire country ahead of time (unless you know how long it will take and know its worth the storage space to do that ahead of time). Use an algorithm that gives the same results for the same area. This keeps you from wasting time and resources on stuff you don't need to do.
+* When caching, the more specific a piece of data is, the less time it should stay in memory. Data on a Cell8 can be cached longer than the current score for a player in a certain game mode.
+* Break apart stored data into smaller pieces. Don't make a single field that holds everything necessary, but split each into reasonable sized pieces. This will keep saving and loading data from slowing down the player experience.
+* When saving data that's specific to a player, make sure to use that player account's internal password. If saving shared data, use a game specific password so the data at rest remains encrypted.
