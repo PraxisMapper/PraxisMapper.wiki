@@ -20,7 +20,12 @@ Clients:
 
 Clients will hit the plugin's endpoints like any of the built-in endpoints. The server's auth rules will be applied automatically.
 
+Custom Drawing:
+
+Remember, the drawing engine can either be pulled in with dependency injection in the constructor as an IMapTiles object, or can be referenced through MapTileSupport.MapTiles.
+
 Troubleshooting:
 
 Does your server start, but throws a 404 on any and all endpoints? You probably messed up a route by leaving out a { or }. An incomplete pair will stop the routing engine entirely, which stops any endpoint from being found.
+
 
