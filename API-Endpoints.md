@@ -108,6 +108,8 @@ SlippyPlaceData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap 
 
 SlippyAreaData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, for data stored in the PlusCodes key-value pair requested by dataKey, according to the styleSet drawing rules. This will be a grid of squares, since this draws PlusCodes. The .png ending is required per SlippyMap convention.
 
+StyleTest/{styleSet} - Draws a circle for each style in the given styleset. Used to ensure the styles look as expected.
+
 
 # SecureData:
 
@@ -152,6 +154,41 @@ Login/{accountId}/{password} - Confirms that an account with the supplied passwo
 
 Message/ - returns the MessageOfTheDay value stored in the ServerSettings table's first row.
 
+RandomPoint/ - Return a random point within the server's boundaries.
+
+RandomValues/{plusCode}/{count} - Has the server generate the same set of random values for the given PlusCode. 
+
 ServerBounds/ - returns a string indicating the server's bounds, in "South|West|North|East" format. 
 
 Test/ - returns "OK" if the server is operational. A maintenance message applied in appsettings.json would take precedence if set.
+
+# Default Plugin Endpoints
+
+# Municipality
+PraxiMunicipality returns info on the admin boundaries the player is present in. This has potential to confuse exurban/rural players, as many small municipalities don't have formal boundaries or don't have them available in OpenStreetMap data.
+
+/Muni/{plusCode} - Returns the name of the smallest admin-boundary element that covers the given PlusCode. In the US, this will likely be a City (level 8), a Township (level 7), or a County (level 6).
+
+/MuniAll/{plusCode} - Returns the name of all admin-boundary element that covers the given PlusCode. Expected entries in the US will be a Country (2), State/Province(4), County(6), and may include some combination of smaller elements.
+
+# Offline
+PraxisOffline crunches as much data as possible into a minimal, useful setup. Can be used by a dev making a game that doesn't talk to a server, or for an online game to minimize network traffic. Terrain Index is squeezed into the first key under "index" in the response, with each ID and type separated by , and those entries separated by |. (EX: "index" : { "water,1|retail,2|park,3" : {}}). This format allows for extreme compression of data for gameplay interactions by trading off accuracy and being able to draw map tiles. A 50,000 square mile server with 2GB of map data can be dropped to as little as 7MB of JSON with this plugin.
+
+Format example: {"22": {"44": {"66": {"88" : "1|3"}}}} indicates that Cell8 22446688 has both water and park areas present in it, using the example index above. For all levels, missing entries indicate that no gameplay terrain elements are present in that cell.
+
+/All - Returns a JSON dictionary of nested PlusCode character pairs for levels 2 - 8, and the gameplay terrain types present in those Cell8s, for the entire server area. Usable only by admins, intended to generate data for offline games. Not intended to be run on demand by players.
+
+/Small/{cell6} - Returns a JSON dictionary of nested PlusCode character pairs for levels 2 - 8, and the gameplay terrain types present in those Cell8s, for the requested Cell6 area. 
+
+# Slippy
+PraxisSlippy pops open a typical 'SlippyMap' in your browser to scroll through the server's map area. Game plugins that make their own are recommended to map their view to /Slippy/{gameName}/, in case a server runs multiple games.
+
+/ - Opens the Leaflet view of the gameplay area. 
+
+# Version
+PraxisVersion is the simplest possible plugin. It's an easy example of how you'd make a plugin to expose data when the actual Data endpoints are disabled.
+
+/ - Returns the value of "clientVersion" in the GlobalDataEntries table. 
+
+
+# 
