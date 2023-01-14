@@ -2,6 +2,8 @@ Plugins are C# DLLs that implement the IPraxisPlugin (and optionallly the IPraxi
 
 You can make a plugin by creating a new ASP.NET Core Web API project, and having a controller implement IPraxisPlugin. IPraxisStarup should be implemented by a class with a Startup() method if you need the plugin to do some prep work or add data to the server's database.
 
+Plugins MUST be built using the same version of dependent libraries as PraxisMapper or they will not load. You will need to reference the same version of EntityFrameworkCore, etc. as the version of PraxisMapper you are using.
+
 Controllers / Views:
 
 The plugins are expected to use the standard ASP.NET MVC controllers and views. These will need unique routes to endpoints that don't overlap the built-in endpoints or other plugin's endpoints. Plugins will be able to use routes not overlapped by other plugins (So, your plugin could make custom maptiles and route that endpoint to Maptile/MyPlugin/Area instead of MyPlugin/Maptiles/Area, or both).
