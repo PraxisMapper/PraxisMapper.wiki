@@ -28,3 +28,6 @@ Most PraxisMapper endpoints do not work directly on Lat/Lon coordinate points. N
 
 Score:
 Many of the examples available calculate Score by setting 1 Score to be equal to 1 Score per Cell10 (for Areas) OR 1 Score per Cell10 in surface area covered to a minimum of 1 (for Places). Functions are available to calculate this for you, but there is no requirement to follow this rule in your own games.
+
+Terrain:
+Terrain is "what category or type of Place is in this Area". EX: 22334455+66 might be entirely covered by a Park, so 'Park' is the Terrain for that area. PraxisMapper reports out the Smallest gameplay element's matching style entry as the Terrain for the given area. EX2: 22334455 Includes a Park. That park will include a swimming pool that comes back as Water. There's also a Historical statue in this park at +44. The Cell8 as a whole would have the Historical terrain, even if the statue is contained specifically in one Cell10. Terrains are usually used at the Cell10 level for this reason while online. Offline data stores Terrain info at the Cell8 level. Functions are available to request all terrains instead of simply the smallest.
