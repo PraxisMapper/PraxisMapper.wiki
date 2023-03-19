@@ -179,11 +179,13 @@ Region/{region} - On a GET, loads the current chat values for a given PlusCode o
 Channel/{channel} - On a GET, loads the current chat values from the named channel. On PUT, adds a message from the body of the request as the last line of the chat if the user is not chat-banned and returns the current chat state. On DELETE, removes a message matching the body from the chat history.
 
 # Municipality (Muni)
-PraxisMunicipality returns info on the admin boundaries the player is present in. This has potential to confuse exurban/rural players, as many small municipalities don't have formal boundaries or don't have them available in OpenStreetMap data.
+PraxisMunicipality returns info on the admin boundaries the player is present in. This has potential to confuse exurban/rural players, as many small municipalities don't have formal boundaries or don't have them available in OpenStreetMap data. All endpoints are on /Municipality/
 
 /Muni/{plusCode} - Returns the name of the smallest admin-boundary element that covers the given PlusCode. In the US, this will likely be a City (level 8), a Township (level 7), or a County (level 6).
 
 /MuniAll/{plusCode} - Returns the name of all admin-boundary element that covers the given PlusCode. Expected entries in the US will be a Country (2), State/Province(4), County(6), and may include some combination of smaller elements.
+
+/Place/{plusCode} - Returns the name (or matching MapTiles style entry, if no name is available) of the smallest Place inside the given PlusCode. Intended for use on Cell10s for precision on points of interest.
 
 # Offline
 PraxisOffline crunches as much data as possible into a minimal, useful setup. Can be used by a dev making a game that doesn't talk to a server, or for an online game to minimize network traffic. Terrain Index is squeezed into the first key under "index" in the response, with each ID and type separated by , and those entries separated by |. (EX: "index" : { "water,1|retail,2|park,3" : {}}). This format allows for extreme compression of data for gameplay interactions by trading off accuracy and being able to draw map tiles. A 50,000 square mile server with 2GB of map data can be dropped to as little as 7MB of JSON with this plugin.
@@ -203,6 +205,3 @@ PraxisSlippy pops open a typical 'SlippyMap' in your browser to scroll through t
 PraxisVersion is the simplest possible plugin. It's an easy example of how you'd make a plugin to expose data when the actual Data endpoints are disabled.
 
 / - Returns the value of "clientVersion" in the GlobalDataEntries table. 
-
-
-# 
