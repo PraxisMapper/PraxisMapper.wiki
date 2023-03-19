@@ -10,7 +10,10 @@ The Admin controller will be the endpoint in a future release for the commands a
 
 The AdminView controller handles providing the webpages to the admin to view and manage the server. 
 
-Index/ - See the AdminView main page and the options available.
+Index/ - See the AdminView main page and the options available. Provides 2 links to expire maptiles and reset styles to default values.
+
+
+GetAreaInfo/{plusCode}/{filterSize}/ - Draw a specific PlusCode tile, report on time to draw it, and how many database entries were needed to draw it. filterSize is optional, and hides objects with a smaller drawSizeHint value than filterSize if provided.
 
 GetMapTileInfo/{zoom}/{x}/{y} - Draw a specific map tile, using SlippyMap values, report on time to draw it, and how many database entries were needed to draw it.
 
@@ -27,9 +30,9 @@ PraxisMapper strongly suggests not attaching a player and a location together on
 Interactions are acceptable, but you should avoid having enough data on the server to track a specific individual's movement. Do not connect a player and a location on the server.
 All /Increment endpoints work with doubles for numeric values.
 
-ACCEPTABLE EXAMPLES: Set a Place's color to a player's team. Increment a 'total visits' counter for a place, Adding to a player's score for visiting a certain type of place. Removing a defeated monster from the map.
+ACCEPTABLE INSECURE EXAMPLES: Set a Place's color to a player's team. Increment a 'total visits' counter for a place, Adding to a player's score for visiting a certain type of place. Removing a defeated monster from the map.
 
-UNACCEPTABLE EXAMPLES: Set a Place as a player's 'Home Base', save a PlusCode on game start as a player's starting location, displaying which PlusCode or Place a player last interacted with. Annoucing which player defeated a monster to all players.
+UNACCEPTABLE INSECURE EXAMPLES: Set a Place as a player's 'Home Base', save a PlusCode on game start as a player's starting location, displaying which PlusCode or Place a player last interacted with. Announcing which player defeated a monster to all players.
 All of the unacceptable examples are fine for a game, ONLY IF that data is on the acting player's device and not the server OR you use the SecureData controller instead, with a password that only the player can use to confirm the status.
 
 All GET endpoints return a blank string is a value is not present in the server's database.
@@ -55,15 +58,17 @@ Place/{elementId}/{key} - Loads the value for a given key attached to a Place
 
 Place/All/{elementId} - Loads all key/value pairs attached to a given Place. Results are 1 entry per line, in "PlaceId|key|value" format
 
-Player/{deviceId}/{key} - Loads the value for a given key attached to a player.
+Player/{accountId}/{key} - Loads the value for a given key attached to a player. 
+
+Player/All/{accountId} - Loads all values for a given player. Results are 1 entry per line, in "accountId|key|value" format
 
 Score/{elementId} - Calculates a default score for a Place, which is the # of Cell10s it is long (for a line) or covers in surface area. (for a closed shape).
 
 ServerBounds/ - Loads the boundaries of the gameplay area for a server as pipe separated doubles in a string, format "south|west|north|east". The server will reject requests from outside this area. The value is set during database creation, and is a rectangle covering all OSM Elements in the database.
 
-Terrain/{plusCode} - For each Cell10 in the given PlusCode, gets the info on the smallest intersecting Place. 1 line per Cell10, format "Cell10|PlaceName|gameElementName|privacyID". 
+Terrain/{plusCode}/{styleSet} - For each Cell10 in the given PlusCode, gets the info on the smallest intersecting Place. 1 line per Cell10, format "Cell10|PlaceName|gameElementName|privacyID".  styleSet is optional, defaults to 'mapTiles'.
 
-Terrain/All/{plusCode} - For each Cell10 in the given PlusCode, gets the info on all intersecting Places. 1 line per Element per Cell10, format "Cell10|PlaceName|gameElementName|privacyID". 
+Terrain/All/{plusCode}/{styleSet} - For each Cell10 in the given PlusCode, gets the info on all intersecting Places. 1 line per Element per Cell10, format "Cell10|PlaceName|gameElementName|privacyID". styleSet is optional, defaults to 'mapTiles'.
 
 ## PUT:
 
@@ -79,9 +84,9 @@ Place/{elementId}/{key}/{value}/{expiresIn} -Saves a key/value pair to the serve
 
 Place/Increment/{elementId}/{key}/{changeAmount} - For a Place's key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
 
-Player/{deviceId}/{key}/{value}/{expiresIn} - Saves a key/value pair to the server attached to a player's deviceId. Cannot be a PlusCode or a Place's ID.
+Player/{accountId}/{key}/{value}/{expiresIn} - Saves a key/value pair to the server attached to a player's deviceId. Cannot be a PlusCode or a Place's ID.
 
-Player/Increment/{deviceId}/{key}/{changeAmount} - For a players key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
+Player/Increment/{accountId}/{key}/{changeAmount} - For a players key/value pair, change the numerical value by changeAmount. Ensures that all simultaneous requests to Increment this value will be applied correctly.
 
 
 # MapTile:
@@ -92,7 +97,7 @@ Area/{code}/{styleSet} - Draws a PlusCode map tile, for the code requested in th
 
 Area/{code} - Draws a PlusCode map tile, for the code requested in the default styleset. These are the tile expected to be used by games as the main background.
 
-AreaData/{code}/{styleSet}/{dataKey} - Draws a PlusCode map tile, for the code requested based on key-value pairs with the given dataKey, in the requested styleset. These are the tile expected to be used by games as overlays to indicate game state when PlusCode data is relevant. Will be a grid of squares, since PlusCodes are being drawn.
+AreaData/{code}/{styleSet}/{dataKey} - Draws a PlusCode map tile, for the code requested based on key-value pairs in the AreaData table, in the requested styleset. These are the tile expected to be used by games as overlays to indicate game state when PlusCode data is relevant. Will be a grid of squares, since PlusCodes are being drawn.
 
 AreaPlaceData/{code}/{styleSet}/{dataKey} - Draws a PlusCode map tile, for the Places contained inside based on key-value pairs with the given dataKey, in the requested styleset. These are the tile expected to be used by games as overlays to indicate game state when Place data is relevant.
 
@@ -106,16 +111,14 @@ Generation/{plusCode}/{styleSet} - Reports how many times the requested game map
 
 Slippy/{styleSet}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, according to the styleSet drawing rules. The .png ending is required per SlippyMap convention. This is the endpoint to use if you want to draw map tiles for an interface like Google Maps or Leaflet.
 
-SlippyPlaceData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, for data stored in elements key-value pairs requested by dataKey, according to the styleSet drawing rules. The .png ending is required per SlippyMap convention.
-
-SlippyAreaData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, for data stored in the PlusCodes key-value pair requested by dataKey, according to the styleSet drawing rules. This will be a grid of squares, since this draws PlusCodes. The .png ending is required per SlippyMap convention.
+SlippyAreaData/{styleSet}/{dataKey}/{zoom}/{x}/{y}.png - Returns the SlippyMap tile for the given zoom/x/y coordinates, for data stored in the AreaData key-value pair requested by dataKey, according to the styleSet drawing rules. This will be a grid of squares, since this draws PlusCodes. The .png ending is required per SlippyMap convention.
 
 StyleTest/{styleSet} - Draws a circle for each style in the given styleset. Used to ensure the styles look as expected.
 
 
 # SecureData:
 
-This controller works similar to the Data controller, but values stored here are encryped with a password (provided to the function from the client). All /Increment endpoints work with doubles for numeric values.
+This controller works similar to the Data controller, but values stored here are encryped with a password (provided to the function from the client). All /Increment endpoints work with doubles for numeric values. The password used is not the password the player uses to log in, but the internal password used here is encrypted by the user's login paswords. Encrypted data will not be readable to the server owner from the database.
 If you must attach a player to a location somehow, use the SecureData endpoints to do that. It's still better that you avoid storing that data for security and privacy reasons, but this will slow down an attacker in the event of a database breach.
 {expiresIn} is optional on the endpoints with it, is a number of seconds for data to remain valid. If null or absent, data is permanent until replaced.
 
@@ -126,7 +129,7 @@ Area/{plusCode}/{key}/{password} - Load a key from the PlusCode given if the pas
 
 Place/{elementId}/{key}/{password} - Load a key from the element given if the password is correct.
 
-Player/{deviceId}/{key}/{password} - Load a key from the playerId given if the password is correct. Note that this is not sufficiently secure for an account password.
+Player/{accountId}/{key}/{password} - Load a key from the accountId given if the password is correct. 
 
 ## PUT:
 
@@ -146,7 +149,7 @@ Player/Increment/{deviceId}/{key}/{password}/{changeAmount} - For a players key/
 
 The Server controller handles calls that are central to its operation with a client.
 
-
+Account/ - with the DELETE HTTP verb, removes all data attached to the account from the PlayerData table, and removes their AuthenticationData entry. PraxisAuthentication must be enabled for this, since it requires an account to delete.
 
 ChangePassword/{accountId}/{passwordOld}/{passwordNew} - Updates the password hash in AuthenticationData for the account given to reflect the new password. 
 
@@ -162,12 +165,21 @@ RandomValues/{plusCode}/{count} - Has the server generate the same set of random
 
 ServerBounds/ - returns a string indicating the server's bounds, in "South|West|North|East" format. 
 
-Test/ - returns "OK" if the server is operational. A maintenance message applied in appsettings.json would take precedence if set.
+Test/ - returns "OK" if the server is operational. A maintenance message applied in appsettings.json will take precedence if set.
 
 # Default Plugin Endpoints
 
-# Municipality
-PraxiMunicipality returns info on the admin boundaries the player is present in. This has potential to confuse exurban/rural players, as many small municipalities don't have formal boundaries or don't have them available in OpenStreetMap data.
+# Chat
+PraxisChat handles simple text chat for a game. Each region or channel is a List<string>, capped to 100 entries. Users can be chat-banned. All endpoints are on /Chat/
+
+ChatBan/{username}/{minutes} - Blocks a user from posting chat messages for the given amount of minutes. If minutes is not provided or is 0, user is permanently banned from posting chat messages.
+
+Region/{region} - On a GET, loads the current chat values for a given PlusCode of 2 to 8 characters. On PUT, adds a message from the body of the request as the last line of the chat if the user is not chat-banned and returns the current chat state. On DELETE, removes a message matching the body from the chat history.
+
+Channel/{channel} - On a GET, loads the current chat values from the named channel. On PUT, adds a message from the body of the request as the last line of the chat if the user is not chat-banned and returns the current chat state. On DELETE, removes a message matching the body from the chat history.
+
+# Municipality (Muni)
+PraxisMunicipality returns info on the admin boundaries the player is present in. This has potential to confuse exurban/rural players, as many small municipalities don't have formal boundaries or don't have them available in OpenStreetMap data.
 
 /Muni/{plusCode} - Returns the name of the smallest admin-boundary element that covers the given PlusCode. In the US, this will likely be a City (level 8), a Township (level 7), or a County (level 6).
 
