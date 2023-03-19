@@ -2,7 +2,9 @@ Controllers
 
 # Admin:
 
-The Admin controller will be the endpoint in a future release for the commands an admin can issue. Expected to be locked to localhost or commands with a special, separate password set in a config.
+The Admin controller will be the endpoint in a future release for the commands an admin can issue. Expected to be locked to localhost or commands with a special, separate password set in a config. Has one specific command in Release 8
+
+/MaintMessage/{message} - Updates the maintenance message on a running server, locking it out to non-admins on anything but an empty string. Resets back to the value in appsettings.json on a server restart.
 
 # AdminView:
 
