@@ -19,6 +19,7 @@ PROS:
 + Free!
 + No limitations!
 + Works better loading from geomData files.
+
 CONS:
 - Requires a manual install and a small amount of config
 
