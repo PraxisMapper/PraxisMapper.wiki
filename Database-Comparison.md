@@ -11,7 +11,7 @@ CONS:
 - Easy setup is Windows only for now.
 - Must run on the same PC as PraxisMapper.
 
-**Summary: Intended to be the gateway option, LocalDB lets you use PraxisMapper right away without worrying about more complicated setup to start. **
+**Summary: Intended to be the gateway option, LocalDB lets you use PraxisMapper right away without worrying about more complicated setup to start.**
 
 ### MariaDB
 PROS:
