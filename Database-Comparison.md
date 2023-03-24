@@ -21,7 +21,7 @@ PROS:
 CONS:
 - Requires a manual install and a small amount of config
 
-**Summary: MariaDB is the best overall choice for PraxisMapper's backend. **
+**Summary: MariaDB is the best overall choice for PraxisMapper's backend.**
 
 ### SQL Server
 PROS:
