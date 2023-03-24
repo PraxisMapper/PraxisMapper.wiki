@@ -4,6 +4,7 @@ PROS:
 + Default choice!
 + Easy! Setup is fully automated by PraxisMapper when run standalone.
 + Very simple to migrate to SQL Server if you grow.
+
 CONS:
 - No way to edit the database externally to adjust some config values.
 - Requires some effort if you’re using IIS
@@ -28,6 +29,7 @@ PROS:
 + Fastest, probably(pending some research)
 + Commercial levels of support from Microsoft
 + Seems to work better loading directly from PBF
+
 CONS:
 - complex setup, potentially expensive.
 - Express, the free version, is limited on usable disk space, CPU Power, RAM.
@@ -38,6 +40,7 @@ CONS:
 ### PostgreSQL
 PROS:
 + Very popular among typical OSM applications
+
 CONS:
 - everything else. Very complex, very involved, lots of specific syntax, performance depends on your settings.
 
